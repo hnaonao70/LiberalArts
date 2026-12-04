@@ -1,16 +1,18 @@
-/* RAMPS 1.4 / Arduino Mega 2560 step and direction controller.
+/* RAMPS 1.6 / Arduino Mega 2560 step and direction controller.
    Install AccelStepper (Mike McCauley) in Arduino IDE.
-   Axis 0,1: CoreXY belts A/B; axis 2: player 1 paddle; axis 3: player 2 paddle.
+   Axis 0,1: CoreXY motors on E0/E1; axis 2: player 1 paddle on X; axis 3: player 2 paddle on Y.
    Host protocol: MOVE a_steps b_steps p1_steps p2_steps | HOME | STOP | STATUS
    Endstops are wired NO-to-ground and use INPUT_PULLUP (trigger reads LOW).
    Test motor direction and endstop polarity with motors mechanically disengaged first.
 */
 #include <AccelStepper.h>
 
-const uint8_t STEP_PINS[4] = {54, 60, 46, 26};
-const uint8_t DIR_PINS[4]  = {55, 61, 48, 28};
-const uint8_t EN_PINS[4]   = {38, 56, 62, 24};
-const uint8_t MIN_PINS[4]  = {3, 14, 18, 2};
+// Protocol order is CoreXY A, CoreXY B, Player 1 paddle, Player 2 paddle.
+// RAMPS 1.6 sockets: E0, E1, X, Y.
+const uint8_t STEP_PINS[4] = {26, 36, 54, 60};
+const uint8_t DIR_PINS[4]  = {28, 34, 55, 61};
+const uint8_t EN_PINS[4]   = {24, 30, 38, 56};
+const uint8_t MIN_PINS[4]  = {3, 14, 18, 2}; // Core A/B, P1, P2 logical order; adjust to actual switch wiring.
 const uint8_t JOY_PINS[2] = {64, 65}; // Mega A10/A11; spare RAMPS pins.
 long maxAbsSteps = 100000L; // Updated by the host LIMITS command.
 float maxSpeed = 5000.0f;
