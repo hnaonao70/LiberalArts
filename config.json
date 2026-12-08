@@ -38,8 +38,6 @@
     "tick_hz": 100
   },
   "controller": {
-    "deadzone": 0.08,
-    "sensitivity": 1,
     "swap_levers": false
   },
   "positions": {
@@ -48,5 +46,23 @@
     "serve_y_player2_mm": 95,
     "paddle1_x_mm": 150,
     "paddle2_x_mm": 150
+  },
+  "hardware_wiring": {
+    "ramps": "1.6",
+    "motors": {
+      "corexy_motor_1": "E0",
+      "corexy_motor_2": "E1",
+      "player1_paddle": "X",
+      "player2_paddle": "Y"
+    },
+    "sticks": {
+      "player1_left": 18,
+      "player1_right": 19,
+      "player2_left": 15,
+      "player2_right": 14,
+      "input_mode": "INPUT_PULLUP",
+      "pressed_level": 0
+    },
+    "endstops_connected": false
   }
 }

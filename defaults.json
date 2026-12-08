@@ -1,9 +1,23 @@
 {
   "serial_port": "COM3",
   "baud_rate": 115200,
-  "field": { "width_mm": 300, "height_mm": 500 },
-  "ball": { "radius_mm": 8, "speed_mm_s": 320, "max_speed_mm_s": 650, "serve_y_offset_mm": 60 },
-  "paddle": { "width_mm": 70, "thickness_mm": 12, "edge_margin_mm": 8, "y_offset_mm": 35, "speed_mm_s": 500 },
+  "field": {
+    "width_mm": 300,
+    "height_mm": 500
+  },
+  "ball": {
+    "radius_mm": 8,
+    "speed_mm_s": 320,
+    "max_speed_mm_s": 650,
+    "serve_y_offset_mm": 60
+  },
+  "paddle": {
+    "width_mm": 70,
+    "thickness_mm": 12,
+    "edge_margin_mm": 8,
+    "y_offset_mm": 35,
+    "speed_mm_s": 500
+  },
   "motion": {
     "corexy_steps_per_mm_a": 80,
     "corexy_steps_per_mm_b": 80,
@@ -18,7 +32,37 @@
     "acceleration_steps_s2": 1500,
     "max_steps": 100000
   },
-  "game": { "max_bounce_angle_deg": 60, "serve_player": 1, "tick_hz": 100 },
-  "controller": { "deadzone": 0.08, "sensitivity": 1.0, "swap_levers": false },
-  "positions": { "serve_x_mm": 150, "serve_y_player1_mm": 405, "serve_y_player2_mm": 95, "paddle1_x_mm": 150, "paddle2_x_mm": 150 }
+  "game": {
+    "max_bounce_angle_deg": 60,
+    "serve_player": 1,
+    "tick_hz": 100
+  },
+  "controller": {
+    "swap_levers": false
+  },
+  "positions": {
+    "serve_x_mm": 150,
+    "serve_y_player1_mm": 405,
+    "serve_y_player2_mm": 95,
+    "paddle1_x_mm": 150,
+    "paddle2_x_mm": 150
+  },
+  "hardware_wiring": {
+    "ramps": "1.6",
+    "motors": {
+      "corexy_motor_1": "E0",
+      "corexy_motor_2": "E1",
+      "player1_paddle": "X",
+      "player2_paddle": "Y"
+    },
+    "sticks": {
+      "player1_left": 18,
+      "player1_right": 19,
+      "player2_left": 15,
+      "player2_right": 14,
+      "input_mode": "INPUT_PULLUP",
+      "pressed_level": 0
+    },
+    "endstops_connected": false
+  }
 }
